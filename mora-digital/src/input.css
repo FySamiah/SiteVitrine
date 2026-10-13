@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* ---------- Thème Mora Digital ----------
+   Tout ce qui est dans @theme devient une classe Tailwind utilisable :
+   --color-night-900  →  bg-night-900, text-night-900, border-night-900...
+*/
+@theme {
+  /* Bleu nuit (fonds sombres) */
+  --color-night-950: #070e22;
+  --color-night-900: #0b1530;
+  --color-night-800: #121f45;
+  --color-night-700: #1b2b5c;
+
+  /* Bleu électrique (actions et accents) */
+  --color-electric-600: #1a4fd6;
+  --color-electric-500: #2563ff;
+  --color-electric-400: #5b8aff;
+
+  /* Gris très clair (fonds de sections claires) */
+  --color-mist-50: #f5f7fb;
+
+  /* Polices */
+  --font-heading: "Sora", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  /* Animation douce pour les cartes flottantes du Hero */
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+}
+
+/* ---------- Styles de base ---------- */
+@layer base {
+  html {
+    scroll-behavior: smooth; /* défilement fluide vers les ancres */
+    scroll-padding-top: 5rem; /* évite que le menu fixe cache le titre des sections */
+  }
+
+  body {
+    font-family: var(--font-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+  }
+
+  /* Contour visible pour la navigation au clavier (accessibilité) */
+  :focus-visible {
+    outline: 2px solid var(--color-electric-400);
+    outline-offset: 3px;
+  }
+
+  /* Respecte les personnes qui désactivent les animations dans Windows */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  /* ---------- Animation d'apparition au scroll ----------
+   La classe "js" est ajoutée à <html> par un mini script dans le <head>.
+   Sans JavaScript, le contenu reste visible : rien n'est caché pour rien. */
+@layer components {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.7s ease-out,
+      transform 0.7s ease-out;
+  }
+
+  .js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Personnes qui réduisent les animations : on affiche tout directement */
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+}
+}
